@@ -1,0 +1,62 @@
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Drawing;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+
+namespace ProjectAbsoluteCinema
+{
+    public partial class StaffManagementForm : Form
+    {
+        public StaffManagementForm()
+        {
+            InitializeComponent();
+            dashboardForm1.Visible = false;
+            buyticketForm1.Visible = false;
+            foodOrderForm1.Visible = false;
+        }
+
+        private void lblClose_Click(object sender, EventArgs e)
+        {
+            if (DialogResult.Yes == MessageBox.Show("Bạn có chắc chắn muốn thoát?", "Xác nhận", MessageBoxButtons.YesNo, MessageBoxIcon.Question))
+            {
+                Application.Exit();
+            }
+        }
+
+        private void btnLogOut_Click(object sender, EventArgs e)
+        {
+            if (DialogResult.Yes == MessageBox.Show("Bạn có chắc chắn muốn đăng xuất?", "Xác nhận", MessageBoxButtons.YesNo, MessageBoxIcon.Question))
+            {
+                FormLogin formLogin = new FormLogin();
+                formLogin.Show();
+                this.Hide();
+            }
+        }
+
+
+
+        private void btnPhim_Click(object sender, EventArgs e)
+        {
+            dashboardForm1.Visible = false;
+            buyticketForm1.Visible = true;
+            foodOrderForm1.Visible = false;
+        }
+
+        private void btnMenu_Click(object sender, EventArgs e)
+        {
+            dashboardForm1.Visible = false;
+            buyticketForm1.Visible = false;
+            foodOrderForm1.Visible = true;
+        }
+
+        private void foodOrderForm1_Load(object sender, EventArgs e)
+        {
+
+        }
+    }
+}
