@@ -31,96 +31,96 @@ namespace ProjectAbsoluteCinema
 
         public void DisplayAvailableMovies()
         {
-            using (SqlConnection connection = new SqlConnection(conn))
-            {
-                connection.Open();
-                string selectdata = "SELECT COUNT(id) AS avMovie " + "FROM Movies " + "WHERE status = 'Showing' " + "AND delete_date IS NULL";
-                using (SqlCommand cmd = new SqlCommand(selectdata, connection))
-                {
-                    SqlDataReader reader = cmd.ExecuteReader();
-                    if (reader.Read())
-                    {
-                        if (reader["avMovie"] != DBNull.Value)
-                        {
-                            decimal totalAVMovie = Convert.ToDecimal(reader["avMovie"]);
-                            lblAvailableMovie.Text = totalAVMovie.ToString();
-                        }
-                    }
-                }
-            }
+            //using (SqlConnection connection = new SqlConnection(conn))
+            //{
+            //    connection.Open();
+            //    string selectdata = "SELECT COUNT(id) AS avMovie " + "FROM Movies " + "WHERE status = 'Showing' " + "AND delete_date IS NULL";
+            //    using (SqlCommand cmd = new SqlCommand(selectdata, connection))
+            //    {
+            //        SqlDataReader reader = cmd.ExecuteReader();
+            //        if (reader.Read())
+            //        {
+            //            if (reader["avMovie"] != DBNull.Value)
+            //            {
+            //                decimal totalAVMovie = Convert.ToDecimal(reader["avMovie"]);
+            //                lblAvailableMovie.Text = totalAVMovie.ToString();
+            //            }
+            //        }
+            //    }
+            //}
         }
         public void TodayMovies()
         {
-            using (SqlConnection connection = new SqlConnection(conn))
-            {
-                connection.Open();
+            //using (SqlConnection connection = new SqlConnection(conn))
+            //{
+            //    connection.Open();
 
-                string query = "SELECT COUNT(id) AS todayShows " + "FROM Movies " + "WHERE status = 'Showing' " + "AND delete_date IS NULL";
+            //    string query = "SELECT COUNT(id) AS todayShows " + "FROM Movies " + "WHERE status = 'Showing' " + "AND delete_date IS NULL";
 
-                using (SqlCommand cmd = new SqlCommand(query, connection))
-                {
-                    SqlDataReader reader = cmd.ExecuteReader();
+            //    using (SqlCommand cmd = new SqlCommand(query, connection))
+            //    {
+            //        SqlDataReader reader = cmd.ExecuteReader();
 
-                    if (reader.Read())
-                    {
-                        lblTodayMovie.Text = reader["todayShows"].ToString();
-                    }
-                }
-            }
+            //        if (reader.Read())
+            //        {
+            //            lblTodayMovie.Text = reader["todayShows"].ToString();
+            //        }
+            //    }
+            //}
         }
         public void DisplaySoldTickets()
         {
-            using (SqlConnection connection = new SqlConnection(conn))
-            {
-                connection.Open();
+            //using (SqlConnection connection = new SqlConnection(conn))
+            //{
+            //    connection.Open();
 
-                string query =
-                    "SELECT COUNT(id) AS soldTickets " +
-                    "FROM BuyTickets " +
-                    "WHERE CAST(create_date AS DATE) = CAST(GETDATE() AS DATE)";
+            //    string query =
+            //        "SELECT COUNT(id) AS soldTickets " +
+            //        "FROM BuyTickets " +
+            //        "WHERE CAST(create_date AS DATE) = CAST(GETDATE() AS DATE)";
 
-                using (SqlCommand cmd = new SqlCommand(query, connection))
-                {
-                    SqlDataReader reader = cmd.ExecuteReader();
+            //    using (SqlCommand cmd = new SqlCommand(query, connection))
+            //    {
+            //        SqlDataReader reader = cmd.ExecuteReader();
 
-                    if (reader.Read())
-                    {
-                        lblSoldTickets.Text = reader["soldTickets"].ToString();
-                    }
-                }
-            }
+            //        if (reader.Read())
+            //        {
+            //            lblSoldTickets.Text = reader["soldTickets"].ToString();
+            //        }
+            //    }
+            //}
         }
         public void DisplayTodayRevenue()
         {
-            using (SqlConnection connection = new SqlConnection(conn))
-            {
-                connection.Open();
+            //using (SqlConnection connection = new SqlConnection(conn))
+            //{
+            //    connection.Open();
 
-                string query =
-                    "SELECT SUM(price) AS todayRevenue " +
-                    "FROM BuyTickets " +
-                    "WHERE CAST(create_date AS DATE) = CAST(GETDATE() AS DATE)";
+            //    string query =
+            //        "SELECT SUM(price) AS todayRevenue " +
+            //        "FROM BuyTickets " +
+            //        "WHERE CAST(create_date AS DATE) = CAST(GETDATE() AS DATE)";
 
-                using (SqlCommand cmd = new SqlCommand(query, connection))
-                {
-                    SqlDataReader reader = cmd.ExecuteReader();
+            //    using (SqlCommand cmd = new SqlCommand(query, connection))
+            //    {
+            //        SqlDataReader reader = cmd.ExecuteReader();
 
-                    if (reader.Read())
-                    {
-                        if (reader["todayRevenue"] != DBNull.Value)
-                        {
-                            decimal revenue = Convert.ToDecimal(reader["todayRevenue"]);
+            //        if (reader.Read())
+            //        {
+            //            if (reader["todayRevenue"] != DBNull.Value)
+            //            {
+            //                decimal revenue = Convert.ToDecimal(reader["todayRevenue"]);
 
-                            lblTodayRevenue.Text =
-                                revenue.ToString("#,##0") + " VNĐ";
-                        }
-                        else
-                        {
-                            lblTodayRevenue.Text = "0 VNĐ";
-                        }
-                    }
-                }
-            }
+            //                lblTodayRevenue.Text =
+            //                    revenue.ToString("#,##0") + " VNĐ";
+            //            }
+            //            else
+            //            {
+            //                lblTodayRevenue.Text = "0 VNĐ";
+            //            }
+            //        }
+            //    }
+            //}
         }
         private void LoadRevenueChart()
         {
